@@ -1,0 +1,257 @@
+{
+  "name": "genesisos",
+  "displayName": "Genesis OS",
+  "description": "O sistema operacional do seu negócio dentro do VS Code e do Antigravity. A memória da empresa, a identidade visual e as 17 skills do Genesis OS rodando com o agente que você já paga: Claude Code, Codex (GPT) ou Antigravity.",
+  "version": "0.1.0",
+  "publisher": "genesisos",
+  "author": {
+    "name": "Genesis OS"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oleonardoferri/GenesisOS.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/oleonardoferri/GenesisOS/issues"
+  },
+  "icon": "media/icone.png",
+  "galleryBanner": {
+    "color": "#141413",
+    "theme": "dark"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "codex",
+    "antigravity",
+    "agente de ia",
+    "marketing"
+  ],
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "genesisos",
+          "title": "Genesis OS",
+          "icon": "media/genesisos.svg"
+        }
+      ]
+    },
+    "views": {
+      "genesisos": [
+        {
+          "type": "webview",
+          "id": "genesisos.painel",
+          "name": "Painel",
+          "contextualTitle": "Genesis OS",
+          "icon": "media/genesisos.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "genesisos.abrirPainel",
+        "title": "Abrir o painel",
+        "category": "Genesis OS",
+        "icon": "$(home)"
+      },
+      {
+        "command": "genesisos.pedir",
+        "title": "Pedir algo ao Genesis",
+        "category": "Genesis OS",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "genesisos.rodarSkill",
+        "title": "Rodar uma skill",
+        "category": "Genesis OS",
+        "icon": "$(play)"
+      },
+      {
+        "command": "genesisos.instalar",
+        "title": "Ligar o Genesis OS nesta pasta",
+        "category": "Genesis OS"
+      },
+      {
+        "command": "genesisos.recarregar",
+        "title": "Recarregar a memória",
+        "category": "Genesis OS",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "genesisos.abrirMemoria",
+        "title": "Abrir os arquivos de memória",
+        "category": "Genesis OS"
+      },
+      {
+        "command": "genesisos.escolherAgente",
+        "title": "Escolher o agente (Claude, GPT ou Antigravity)",
+        "category": "Genesis OS",
+        "icon": "$(account)"
+      },
+      {
+        "command": "genesisos.entrar",
+        "title": "Entrar numa conta",
+        "category": "Genesis OS"
+      },
+      {
+        "command": "genesisos.definirChave",
+        "title": "Guardar uma chave de API",
+        "category": "Genesis OS"
+      },
+      {
+        "command": "genesisos.abrirConsole",
+        "title": "Abrir o console do Genesis",
+        "category": "Genesis OS",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "genesisos.cancelar",
+        "title": "Cancelar a execução atual",
+        "category": "Genesis OS"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "genesisos.pedir",
+          "when": "view == genesisos.painel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "genesisos.recarregar",
+          "when": "view == genesisos.painel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "genesisos.abrirConsole",
+          "when": "view == genesisos.painel",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Genesis OS",
+      "properties": {
+        "genesisos.agente": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex",
+            "antigravity"
+          ],
+          "enumDescriptions": [
+            "Claude Code, com a sua conta Claude (Pro, Max ou Team) ou uma chave da API da Anthropic.",
+            "Codex, com a sua conta do ChatGPT (Plus, Pro ou Business) ou uma chave da API da OpenAI.",
+            "Antigravity CLI, com a sua conta Google (Gemini, Claude e GPT-OSS pela cota do Antigravity)."
+          ],
+          "default": "claude",
+          "description": "Qual agente roda as skills do Genesis OS."
+        },
+        "genesisos.modelos": {
+          "type": "object",
+          "default": {},
+          "description": "Modelo por agente, pelo id que o CLI aceita. Em branco usa o padrão do CLI.",
+          "properties": {
+            "claude": {
+              "type": "string"
+            },
+            "codex": {
+              "type": "string"
+            },
+            "antigravity": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "genesisos.permissoes": {
+          "type": "string",
+          "enum": [
+            "edicoes",
+            "tudo"
+          ],
+          "enumDescriptions": [
+            "O agente lê e edita arquivos da pasta sem perguntar. Comandos que vão além disso ficam bloqueados.",
+            "O agente roda qualquer comando sem perguntar. Use só em pastas que você confia."
+          ],
+          "default": "edicoes",
+          "description": "O que o agente pode fazer sem pedir confirmação quando roda pelo console do Genesis."
+        },
+        "genesisos.abrirConsoleAoRodar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Abre o console do Genesis ao lado do editor quando uma skill começa a rodar."
+        },
+        "genesisos.linhaDeStatus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra o negócio e o foco atual na barra de status."
+        },
+        "genesisos.caminhos": {
+          "type": "object",
+          "default": {},
+          "description": "Caminho completo de cada CLI, se ele não estiver no PATH.",
+          "properties": {
+            "claude": {
+              "type": "string"
+            },
+            "codex": {
+              "type": "string"
+            },
+            "antigravity": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "genesisos.pedir",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      }
+    ]
+  },
+  "scripts": {
+    "preparar": "node scripts/preparar-plugin.mjs",
+    "build": "npm run preparar && node esbuild.mjs",
+    "build:producao": "npm run preparar && node esbuild.mjs --producao",
+    "watch": "node esbuild.mjs --watch",
+    "tipos": "tsc --noEmit -p . && tsc --noEmit -p webview",
+    "test": "vitest run",
+    "verificar": "npm run tipos && npm test",
+    "vscode:prepublish": "npm run build:producao",
+    "empacotar": "vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^0.560.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
+  }
+}
