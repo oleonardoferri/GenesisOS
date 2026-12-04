@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "genesisos",
   "displayName": "Genesis OS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "O sistema operacional do seu negócio no Claude Code. Plugin em português: a memória da sua empresa entra em toda sessão, a identidade visual sai em tudo que o Claude gera, e 17 skills cuidam de marketing, SEO, Google Ads, carrossel pro Instagram e prospecção de clientes pelo Google Maps. Com painel do lado do chat, linha de status e freio em comandos git destrutivos.",
   "author": {
     "name": "Genesis OS"
