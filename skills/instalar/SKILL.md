@@ -100,7 +100,7 @@ Fazer essas perguntas em ordem, esperando a resposta de cada uma antes de seguir
 
 ## Fase 3 — Preenchimento dos arquivos
 
-Manter os campos em negrito dos templates (`**Nome:**`, `**O que faz:**`, `## Prioridade principal`, `## Tom de voz`): o painel do Genesis OS lê esses campos pra mostrar o negócio, o foco e o tom.
+Manter os campos em negrito dos templates (`**Nome:**`, `**O que faz:**`, `## Prioridade principal`, `## Tom de voz`): o Genesis OS lê esses campos pra mostrar o negócio, o foco e o tom.
 
 ### `_memoria/empresa.md`
 Preencher com base nas perguntas 1-4. Manter formato simples — nome, o que faz, perfil de cliente, equipe.
