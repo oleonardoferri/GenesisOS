@@ -1,7 +1,7 @@
 # Genesis OS: o sistema operacional do seu negócio no Claude Code
 
 > Plugin do Claude Code, em português. Memória da sua empresa, identidade
-> visual e 17 skills de marketing, SEO, Google Ads e prospecção de clientes.
+> visual e 20 skills de marketing, SEO, Google Ads e prospecção de clientes.
 > Você dirige, o Claude trabalha.
 
 Você instala uma vez. Depois, em qualquer pasta que seja o seu negócio, o
@@ -32,7 +32,7 @@ saiu"), o Claude pergunta se quer salvar, e salva no lugar certo.
 **Ele tem a sua cara.** `identidade/design-guide.md` guarda cores, fontes e
 logo. Carrossel, proposta, slide: tudo sai com a marca.
 
-**Ele faz o trabalho repetitivo.** 17 skills prontas, e um jeito de criar as
+**Ele faz o trabalho repetitivo.** 20 skills prontas, e um jeito de criar as
 suas: você conta o que repete toda semana e o Claude transforma em skill.
 
 Não precisa saber programar. Precisa saber responder perguntas sobre o seu
@@ -119,7 +119,7 @@ pasta, que o `/genesisos:instalar` existe.
 ## Genesis OS no VS Code e no Antigravity
 
 O mesmo sistema também existe como extensão de editor, na pasta [vscode/](vscode/). Ela lê a
-mesma memória, traz as mesmas 17 skills e deixa você escolher quem roda o trabalho: Claude Code
+mesma memória, traz as mesmas 20 skills e deixa você escolher quem roda o trabalho: Claude Code
 (sua conta Claude), Codex (sua conta ChatGPT) ou Antigravity (sua conta Google). Cada um entra
 pelo login oficial do próprio CLI, e a extensão só monta o pedido e mostra o que está acontecendo
 num console ao lado do editor. Funciona no VS Code, no Antigravity IDE e no Cursor.
@@ -135,7 +135,7 @@ O resto está no [README da extensão](vscode/README.md).
 
 ## As skills
 
-São 17 skills do Claude Code, prontas pra usar. Digita `/genesisos:` e a
+São 20 skills do Claude Code, prontas pra usar. Digita `/genesisos:` e a
 lista aparece.
 
 ### Pra tocar o dia a dia
@@ -159,6 +159,7 @@ lista aparece.
 
 - `/genesisos:anuncio-google` monta a campanha inteira num CSV pronto pra importar no Google Ads Editor.
 - `/genesisos:relatorio-ads` lê os exports do Google Ads e do Meta Ads e devolve o relatório da semana, com alertas e o que fazer.
+- `/genesisos:ads` pesquisa na Biblioteca de Anúncios da Meta o que os concorrentes anunciam agora e sugere textos, imagens e para onde mover a verba. Só sugere: não altera a sua conta. Skill original da Alavancax (alavancax.com), de uso livre.
 
 ### Prospecção de clientes
 
@@ -229,7 +230,7 @@ Este repositório é o plugin e o marketplace ao mesmo tempo.
 hooks/            register.tsx (o mod), memoria.ts (lê o workspace), sistema.ts (as regras)
 types/            contrato do estado do mod
 tests/            testes do mod
-skills/           as 17 skills
+skills/           as 20 skills
 templates/        perfis de CLAUDE.md, catálogos e o esqueleto do workspace
 ```
 
